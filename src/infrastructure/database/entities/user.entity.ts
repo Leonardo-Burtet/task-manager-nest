@@ -1,10 +1,11 @@
 import { IProject } from 'src/domain/interfaces/project.interface';
 import { ITask } from 'src/domain/interfaces/task.interface';
 import { IUser } from 'src/domain/interfaces/user.interface';
-import { Column, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { TaskEntity } from './task.entity';
 import { ProjectEntity } from './project.entity';
 
+@Entity('users')
 export class UserEntity implements IUser {
   @PrimaryGeneratedColumn()
   id: number;

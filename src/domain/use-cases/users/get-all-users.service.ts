@@ -7,7 +7,12 @@ import { IUser } from 'src/domain/interfaces/user.interface';
 export class GetAllUsersService implements BaseUseCase {
   constructor(private readonly usersRepository: UsersRepositoryService) {}
 
-  async execute(userId: number): Promise<IUser | null> {
-    return this.usersRepository.findById(userId);
+  async execute(): Promise<IUser[]> {
+    const usersData = await this.usersRepository.findAll();
+
+    if (!usersData) {
+      throw new Error('Users not found');
+    }
+    return usersData;
   }
 }

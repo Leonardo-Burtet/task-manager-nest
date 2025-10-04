@@ -5,7 +5,7 @@ import { User } from './user';
 export class Task implements ITask {
   id: number;
   name: string;
-  status: 'peding' | 'completed';
+  status: 'pending' | 'completed';
   project: Project;
   user: User;
 }
