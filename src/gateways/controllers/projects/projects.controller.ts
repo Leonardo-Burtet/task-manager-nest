@@ -13,8 +13,6 @@ import { GetAllProjectsService } from 'src/domain/use-cases/projects/get-all-pro
 import { GetProjectByIdService } from 'src/domain/use-cases/projects/get-project-by-id.service';
 import { CreateProjectDto } from './dtos/create-project.dto';
 
-const loggedUser = 1;
-
 @Controller('projects')
 export class ProjectsController {
   constructor(
@@ -24,9 +22,10 @@ export class ProjectsController {
   ) {}
 
   @Get()
-  findAll(): Promise<IProject[]> {
+  findAll(@Req() request): Promise<IProject[]> {
     try {
-      return this.getAllProjectsUseCase.execute(loggedUser);
+      const loggedUser = request.user;
+      return this.getAllProjectsUseCase.execute(loggedUser.sub);
     } catch (error) {
       throw new NotFoundException(error);
     }
@@ -35,9 +34,11 @@ export class ProjectsController {
   @Get(':id')
   findById(@Req() request, @Param('id') id: number): Promise<IProject> {
     try {
+      const loggedUser = request.user;
+
       return this.getProjectByIdUseCase.execute({
         projectId: id,
-        userId: loggedUser,
+        userId: loggedUser.sub,
       });
     } catch (error) {
       throw new NotFoundException(error);
@@ -47,9 +48,10 @@ export class ProjectsController {
   @Post()
   create(@Req() request, @Body() createProjectDto: CreateProjectDto) {
     try {
+      const loggedUser = request.user;
       return this.createProjectUseCase.execute({
         project: createProjectDto,
-        userId: loggedUser,
+        userId: loggedUser.sub,
       });
     } catch (error) {
       throw new NotFoundException(error);

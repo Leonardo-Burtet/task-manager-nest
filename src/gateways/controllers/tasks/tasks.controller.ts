@@ -14,8 +14,6 @@ import { ITask } from 'src/domain/interfaces/task.interface';
 import { CreateTaskService } from 'src/domain/use-cases/tasks/create-task.service';
 import { GetAllTasksService } from 'src/domain/use-cases/tasks/get-all-tasks.service';
 
-const loggedUser = 1;
-
 @Controller('tasks')
 export class TasksController {
   constructor(
@@ -25,9 +23,10 @@ export class TasksController {
   ) {}
 
   @Get()
-  findAll(): Promise<ITask[]> {
+  findAll(@Req() request): Promise<ITask[]> {
+    const loggedUser = request.user;
     try {
-      return this.getAllTasksUseCase.execute({ userId: loggedUser });
+      return this.getAllTasksUseCase.execute({ userId: loggedUser.sub });
     } catch (error) {
       throw new NotFoundException(error);
     }
@@ -35,10 +34,11 @@ export class TasksController {
 
   @Get(':id')
   findById(@Req() request, @Param('id') id: number): Promise<ITask> {
+    const loggedUser = request.user;
     try {
       return this.getTaskByIdUseCase.execute({
         taskId: id,
-        userId: loggedUser,
+        userId: loggedUser.sub,
       });
     } catch (error) {
       throw new NotFoundException(error);
@@ -47,10 +47,11 @@ export class TasksController {
 
   @Post()
   create(@Req() request, @Body() createTaskDto: CreateTaskDto) {
+    const loggedUser = request.user;
     try {
       return this.createTaskUseCase.execute({
         task: createTaskDto,
-        userId: loggedUser,
+        userId: loggedUser.sub,
       });
     } catch (error) {
       throw new NotFoundException(error);
