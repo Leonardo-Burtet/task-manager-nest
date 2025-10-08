@@ -9,7 +9,7 @@ import { AuthController } from './auth/auth.controller';
 import { AuthService } from 'src/infrastructure/auth/auth.service';
 
 @Module({
-  imports: [ProjectsModule, TasksModule, UsersModule, AuthService],
+  imports: [ProjectsModule, TasksModule, UsersModule],
   controllers: [
     ProjectsController,
     TasksController,
